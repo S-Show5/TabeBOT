@@ -163,7 +163,7 @@ def language_quickreply():
 
 def genre_quickreply(lang="ja"):
     order = ["ラーメン", "居酒屋", "フレンチ", "イタリアン", "寿司", "和食", "焼肉",
-             "中華", "うどん・そば", "カフェ", "バー", "立ち飲み"]
+              "中華", "うどん・そば", "カフェ", "バー", "立ち飲み"]
     items = []
     for g in order:
         if g in GENRE_KEYWORDS:
@@ -291,6 +291,7 @@ def handle_message(event):
     user_id = event.source.user_id
     text = event.message.text.strip()
     
+    # リセット処理はそのまま一番上
     if text in ["リセット", "reset"]:
         user_state.pop(user_id, None)
         line_bot_api.reply_message(
@@ -302,6 +303,20 @@ def handle_message(event):
 
     lang = user_state.get(user_id, {}).get("lang", "ja")
 
+    # ジャンル処理を最初に配置
+    if text.startswith("ジャンル:"):
+        genre = text.split(":")[1]
+        user_state.setdefault(user_id, {})["genre"] = genre
+        line_bot_api.reply_message(
+            event.reply_token,
+            TextSendMessage(
+                text=MESSAGES['situation_prompt'][lang],
+                quick_reply=situation_quickreply(lang)
+            )
+        )
+        return
+
+    # 言語処理を次に配置
     if text.startswith("言語:"):
         lang = text.split(":")[1]
         user_state.setdefault(user_id, {})["lang"] = lang
@@ -311,15 +326,16 @@ def handle_message(event):
         )
         return
 
+    # 評価順・シチュエーション処理を次に配置
     if text == "評価順" or text.startswith("シチュエーション:"):
         if text.startswith("シチュエーション:"):
             situation = text.split(":")[1]
             user_state.setdefault(user_id, {})["situation"] = situation
         
-        if "lat" in user_state[user_id] and "lng" in user_state[user_id]:
+        if "lat" in user_state.get(user_id, {}) and "lng" in user_state.get(user_id, {}):
             lat = user_state[user_id]["lat"]
             lng = user_state[user_id]["lng"]
-            genre = user_state[user_id].get("genre", "ラーメン")
+            genre = user_state[user_id].get("genre", "レストラン")
             situation = user_state[user_id].get("situation", "ワイワイ")
             
             results = search_places(lat, lng, genre, situation, lang=lang, sort_by_rating=True)
@@ -342,11 +358,12 @@ def handle_message(event):
             line_bot_api.reply_message(event.reply_token, ask_location_message(lang))
         return
 
+    # 近い順処理を次に配置
     if text == "近い順":
-        if "lat" in user_state[user_id] and "lng" in user_state[user_id]:
+        if "lat" in user_state.get(user_id, {}) and "lng" in user_state.get(user_id, {}):
             lat = user_state[user_id]["lat"]
             lng = user_state[user_id]["lng"]
-            genre = user_state[user_id].get("genre", "ラーメン")
+            genre = user_state[user_id].get("genre", "レストラン")
             situation = user_state[user_id].get("situation", "ワイワイ")
             
             results = search_places(lat, lng, genre, situation, lang=lang, sort_by_rating=False)
@@ -359,18 +376,6 @@ def handle_message(event):
             line_bot_api.reply_message(event.reply_token, msgs)
         else:
             line_bot_api.reply_message(event.reply_token, ask_location_message(lang))
-        return
-
-    if text.startswith("ジャンル:"):
-        genre = text.split(":")[1]
-        user_state.setdefault(user_id, {})["genre"] = genre
-        line_bot_api.reply_message(
-            event.reply_token,
-            TextSendMessage(
-                text=MESSAGES['situation_prompt'][lang],
-                quick_reply=situation_quickreply(lang)
-            )
-        )
         return
     
     line_bot_api.reply_message(
