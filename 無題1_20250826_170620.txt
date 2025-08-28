@@ -1,0 +1,75 @@
+
+
+Channel ID
+2007994990
+
+Channel secret
+b875a50b1be12dc8fca8b9a85433b62e
+
+チャンネルアクセストークン
+95UxsDDgymRVWXvp8SLaChLl1cwDLgt2joh1rVlu2x7EQaTxPINBCpY05DFa+NlhxSHBDVmfR7TSXT7NuDtd1KTlNa5m5/GHP6xnlnh+GjdXNTtyg2GOE+Go/caHWXKwNHxWpaWbx17eZ/sgDKeb8QdB04t89/1O/w1cDnyilFU=
+
+
+Google Places APIキー
+AIzaSyDaUfDprWPl_vCDHW4OYsZC6tZfJZ8utww
+
+
+
+■Flask を起動
+cd C:\game\TabeBOT
+python app.py
+
+■ngrok起動
+cd C:\ngrok\ngrok-v3-stable-windows-amd64
+.\ngrok.exe http 5000
+
+■Webhook URLを設定
+ngrokに出てくるURL登録
+
+
+
+setx LINE_CHANNEL_ACCESS_TOKEN "95UxsDDgymRVWXvp8SLaChLl1cwDLgt2joh1rVlu2x7EQaTxPINBCpY05DFa+NlhxSHBDVmfR7TSXT7NuDtd1KTlNa5m5/GHP6xnlnh+GjdXNTtyg2GOE+Go/caHWXKwNHxWpaWbx17eZ/sgDKeb8QdB04t89/1O/w1cDnyilFU="
+setx LINE_CHANNEL_SECRET "b875a50b1be12dc8fca8b9a85433b62e"
+setx GOOGLE_API_KEY "AIzaSyDaUfDprWPl_vCDHW4OYsZC6tZfJZ8utww"
+
+
+
+
+# LINEアクセストークン
+[System.Environment]::SetEnvironmentVariable(
+    "LINE_CHANNEL_ACCESS_TOKEN",
+    "95UxsDDgymRVWXvp8SLaChLl1cwDLgt2joh1rVlu2x7EQaTxPINBCpY05DFa+NlhxSHBDVmfR7TSXT7NuDtd1KTlNa5m5/GHP6xnlnh+GjdXNTtyg2GOE+Go/caHWXKwNHxWpaWbx17eZ/sgDKeb8QdB04t89/1O/w1cDnyilFU=",
+    "User"
+)
+
+# LINEチャンネルシークレット
+[System.Environment]::SetEnvironmentVariable(
+    "LINE_CHANNEL_SECRET",
+    "b875a50b1be12dc8fca8b9a85433b62e",
+    "User"
+)
+
+# Google APIキー
+[System.Environment]::SetEnvironmentVariable(
+    "GOOGLE_API_KEY",
+    "AIzaSyDaUfDprWPl_vCDHW4OYsZC6tZfJZ8utww",
+    "User"
+)
+
+
+# -----------------------------
+# ジャンル検索キーワード
+# -----------------------------
+GENRE_KEYWORDS = {
+    "ラーメン": "ラーメン 豚骨 味噌 塩 醤油 二郎系 つけ麺 家系 油そば 煮干し",
+    "居酒屋": "居酒屋 刺身 焼鳥 唐揚げ 枝豆 揚げ物 日本酒 焼酎 ハイボール 個室 飲み放題 宴会向け",
+    "寿司": "寿司 回転寿司 握り 寿司ランチ",
+    "和食": "とんかつ うなぎ 割烹 小料理 刺身 鍋 すき焼き 水炊き もつ鍋 日本酒 焼酎 ワイン",
+    "フレンチ": "フレンチ パスタ ピザ コース料理 前菜 デザート ワイン シャンパン ビストロ 個室 テラス席 ランチセット",
+    "イタリアン": "イタリアン ピザ パスタ ワイン ビストロ 個室 テラス席 ランチセット",
+    "焼肉": "焼肉 牛タン カルビ ホルモン 食べ放題 個室 掘りごたつ ランチセット ディナー",
+    "中華": "中華 ラーメン 餃子 点心 麻婆豆腐 酢豚 食べ放題 個室 ランチセット",
+    "カフェ": "カフェ 喫茶店 スイーツ ランチ ケーキ パン 女子会",
+    "バー": "バー カクテル ウイスキー 夜景 ワイン",
+    "立ち飲み": "立ち飲み ビール 立飲み 立ち呑み ハッピーアワー"
+}
